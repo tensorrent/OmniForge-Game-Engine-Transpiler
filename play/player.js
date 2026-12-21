@@ -9,7 +9,7 @@ const canvas = $("screen"), ctx = canvas.getContext("2d");
 const DEFAULT_CART = "./carts/prime-steps.png";
 const STEP_MS = 1000 / 60, WATCHDOG_MS = 2000;
 
-let cart = null, worker = null, running = false, pending = null, lastTick = 0, input = 0, acc = 0, last = 0, latest = null, nextId = 1;
+let cart = null, worker = null, running = false, pending = null, lastTick = 0, input = 0, latched = 0, acc = 0, last = 0, latest = null, nextId = 1;
 const waiters = new Map();
 
 function say(text, kind = "") { const m = $("msg"); m.textContent = text; m.className = "notice " + kind; m.hidden = !text; }
@@ -52,7 +52,9 @@ function loop(t) {
   acc += Math.min(250, t - (last || t)); last = t;
   if (pending || acc < STEP_MS) return;
   const n = Math.min(4, Math.floor(acc / STEP_MS)); acc -= n * STEP_MS;
-  pending = call({ op: "step", inputs: Array(n).fill(input) }).catch((e) => { say(e.message, "bad"); running = false; }).finally(() => { pending = null; });
+  // A key tapped and released between two steps still counts once (latched into the first step).
+  const inputs = Array(n).fill(input); inputs[0] |= latched; latched = 0;
+  pending = call({ op: "step", inputs }).catch((e) => { say(e.message, "bad"); running = false; }).finally(() => { pending = null; });
 }
 function play() { if (!worker) return; running = true; $("overlay").hidden = true; $("pause").textContent = "Pause"; canvas.focus(); }
 function pause() { running = false; $("pause").textContent = "Resume"; if (latest) draw(latest); }
@@ -62,13 +64,13 @@ const KEYS = { ArrowUp: 1, KeyW: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 4, KeyA: 4
 addEventListener("keydown", (e) => {
   if (e.target.closest && e.target.closest("input,textarea,select")) return;
   if (e.code === "KeyP") { running ? pause() : play(); return; }
-  const b = KEYS[e.code]; if (b && cart) { input |= b; e.preventDefault(); if (!running && $("overlay").hidden === false) play(); }
+  const b = KEYS[e.code]; if (b && cart) { input |= b; if (!e.repeat) latched |= b; e.preventDefault(); if (!running && $("overlay").hidden === false) play(); }
 });
 addEventListener("keyup", (e) => { const b = KEYS[e.code]; if (b) input &= ~b; });
 addEventListener("blur", () => { input = 0; });
 for (const btn of document.querySelectorAll(".dpad button")) {
   const bit = Number(btn.dataset.bit);
-  const on = (e) => { e.preventDefault(); input |= bit; btn.classList.add("on"); if (!running && cart) play(); };
+  const on = (e) => { e.preventDefault(); input |= bit; latched |= bit; btn.classList.add("on"); if (!running && cart) play(); };
   const off = (e) => { e.preventDefault(); input &= ~bit; btn.classList.remove("on"); };
   btn.addEventListener("pointerdown", on); btn.addEventListener("pointerup", off); btn.addEventListener("pointercancel", off); btn.addEventListener("pointerleave", off);
 }
