@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https:; img-src 'self' data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
+  <title>Convert your game · OmniForge waitlist</title>
+  <meta name="description" content="Join the waitlist to have your game converted into an OmniForge PNG cartridge." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../app/site.css" />
+</head>
+<body>
+  <main class="of-main">
+    <h1>Turn your game into a cartridge</h1>
+    <p class="lede">The OmniForge Player is open to everyone. Converting a game into an OmniForge PNG cartridge is invite-only while we test it. Join the waitlist and we'll contact you when a place opens.</p>
+    <div class="glass">
+      <form class="of-form" id="waitlist" novalidate>
+        <label>Your name <input name="name" autocomplete="name" required maxlength="120" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+        <label>Studio or project (optional) <input name="studio" maxlength="160" /></label>
+        <label>What engine is the game made with?
+          <select name="engine">
+            <option value="">Choose one</option>
+            <option>Unity</option><option>Unreal</option><option>Godot</option><option>GameMaker</option><option>Bevy</option><option>Web (HTML5 / JavaScript)</option><option>Classic or retro engine</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Tell us about the game (optional) <textarea name="about" maxlength="2000" placeholder="Genre, size, and a link if it's public."></textarea></label>
+        <div class="check"><input type="checkbox" id="consent" name="consent" required /><label for="consent">You can email me about the conversion waitlist. I can ask to be removed at any time.</label></div>
+        <div class="row"><button class="btn primary" type="submit">Join the waitlist</button><span class="small muted" id="how"></span></div>
+        <p id="out" class="notice" hidden></p>
+      </form>
+    </div>
+    <p class="small muted">We use what you enter only to manage the waitlist. See the <a href="../privacy.html">privacy notice</a>.</p>
+  </main>
+  <script src="../config.js"></script>
+  <script type="module" src="./convert.js"></script>
+</body>
+</html>

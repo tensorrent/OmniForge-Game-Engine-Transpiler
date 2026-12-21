@@ -60,12 +60,19 @@ const staging = stagingRaw ? checkUrl("The --staging URL", stagingRaw) : "";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
 const cfgPath = path.join(root, "config.js");
+// Keep the player-site settings (sign-in client id, form endpoints, contact address) as they are.
+const old = fs.existsSync(cfgPath) ? fs.readFileSync(cfgPath, "utf8") : "";
+const keep = (key, fallback = "") => { const m = old.match(new RegExp(`${key}\\s*:\\s*("(?:[^"\\\\]|\\\\.)*")`)); return m ? m[1] : JSON.stringify(fallback); };
 const content = `// Deploy-time settings for the OmniForge site, written by scripts/set_api_base.mjs.
 window.OMNIFORGE_CONFIG = window.SPROUT_SPRZ_CONFIG = {
   environment: ${JSON.stringify(envName)},
   apiBaseUrl: ${JSON.stringify(base)},
   stagingApiBaseUrl: ${JSON.stringify(staging)},
-  localApiBaseUrl: ""
+  localApiBaseUrl: "",
+  googleClientId: ${keep("googleClientId")},
+  waitlistEndpoint: ${keep("waitlistEndpoint")},
+  ticketEndpoint: ${keep("ticketEndpoint")},
+  contactEmail: ${keep("contactEmail", "info@koba42.com")}
 };
 `;
 fs.writeFileSync(cfgPath, content, "utf8");

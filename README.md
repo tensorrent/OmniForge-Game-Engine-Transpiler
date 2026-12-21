@@ -14,6 +14,26 @@ uncompiled backend or SDK source.
   is listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 - An optional conversion backend is not public; the Pages site runs in the browser only.
 
+## Player site (play/, convert/, support/)
+
+- **`play/`**: the OmniForge Player, open to everyone. It loads an OFC1 PNG cartridge (default: the
+  demo `play/carts/prime-steps.png`, or `?cart=<https URL>`), checks every part against its SHA-256,
+  and runs the cartridge's WebAssembly rules engine in a Web Worker with no imports, so the engine
+  cannot reach the network, the page or storage. Saves: in-browser list (IndexedDB), **Save as
+  PNG** (the picture is the saved moment; the state rides in a private `omSv` chunk) and **Copy save
+  link** (`#s=` fragment, about 350 characters for the demo). The format is described at the top of
+  `play/lib/cart.js`; engine ABI 1 is in `play/lib/engine.js` and `carts-src/prime-steps.c`.
+- **`convert/`**: the game-conversion waitlist. **`support/`**: support tickets with a reference.
+  With no `waitlistEndpoint` / `ticketEndpoint` in `config.js`, both open the visitor's email app
+  addressed to `contactEmail`.
+- **Sign-in**: Google Identity Services, shown only when `googleClientId` is set in `config.js`. On
+  this static stage the token is used for display and form filling only; a server must verify it
+  before trusting it.
+- Build the demo cartridge: `clang --target=wasm32 -nostdlib -O2 -Wl,--no-entry -Wl,--strip-all -o
+  prime-steps.wasm carts-src/prime-steps.c && node scripts/build_cart.mjs prime-steps.wasm
+  play/carts/prime-steps.png --title "Prime Steps" --seed 2026`
+- Test: `node tests/verify_player.mjs`
+
 ## Backend address
 
 `config.js` ships with no backend address (`environment: "static"`, every URL empty). To point a
@@ -46,6 +66,7 @@ address; `scripts/prepublish_scan.mjs` fails if one is present.
 
 ```sh
 node tests/verify_landing.mjs
+node tests/verify_player.mjs
 node scripts/prepublish_scan.mjs
 python3 -m http.server 8085 --bind 127.0.0.1
 ```

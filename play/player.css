@@ -1,0 +1,21 @@
+.player-grid { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:18px; align-items:start; }
+@media (max-width:900px) { .player-grid { grid-template-columns:1fr; } }
+.side { display:grid; gap:18px; }
+.stage { position:relative; background:#000; border-radius:12px; overflow:hidden; aspect-ratio:4/3; border:1px solid var(--line); }
+.stage canvas { width:100%; height:100%; display:block; image-rendering:pixelated; image-rendering:crisp-edges; }
+.stage.drag { outline:3px dashed var(--accent); outline-offset:-6px; }
+.overlay { position:absolute; inset:0; display:grid; place-items:center; background:rgba(2,6,23,.55); }
+.drop-hint { position:absolute; inset:auto 0 10px 0; text-align:center; color:var(--muted); font-size:12px; pointer-events:none; opacity:.7; }
+.hud { margin-top:12px; }
+.dpad { display:none; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(3,48px); gap:6px; justify-content:center; margin:14px auto 4px; }
+.dpad button { font-size:18px; color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:12px; touch-action:none; user-select:none; -webkit-user-select:none; }
+.dpad button:active,.dpad button.on { background:rgba(56,189,248,.3); }
+.dpad [data-bit="1"] { grid-column:2; grid-row:1; } .dpad [data-bit="4"] { grid-column:1; grid-row:2; } .dpad [data-bit="16"] { grid-column:2; grid-row:2; } .dpad [data-bit="8"] { grid-column:3; grid-row:2; } .dpad [data-bit="2"] { grid-column:2; grid-row:3; }
+@media (pointer:coarse) { .dpad { display:grid; } .drop-hint { display:none; } }
+.meta { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0 0 10px; font-size:14px; }
+.meta dt { color:var(--muted); } .meta dd { margin:0; }
+.saves { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.saves li { display:grid; grid-template-columns:80px 1fr; gap:10px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:8px; }
+.saves img { width:80px; height:60px; image-rendering:pixelated; border-radius:6px; background:#000; }
+.saves .row { gap:6px; } .saves .btn { padding:4px 8px; font-size:12.5px; }
+#linkbox { width:100%; margin-top:8px; padding:8px; color:var(--text); background:rgba(2,6,23,.6); border:1px solid var(--line); border-radius:10px; }

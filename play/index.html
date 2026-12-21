@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; worker-src 'self'; connect-src 'self' https:; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>OmniForge Player · Play PNG cartridges in your browser</title>
+  <meta name="description" content="The OmniForge Player runs OmniForge PNG game cartridges in your browser. Open a cartridge, play, and save your game as a PNG or a link." />
+  <meta property="og:title" content="OmniForge Player" />
+  <meta property="og:description" content="Play OmniForge PNG cartridges in your browser, and share a save as an image or a link." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../app/site.css" />
+  <link rel="stylesheet" href="./player.css" />
+</head>
+<body>
+  <main class="of-main">
+    <h1 id="cart-title">OmniForge Player</h1>
+    <p class="lede">Open an OmniForge PNG cartridge and play it here. The game runs in your browser in a sandbox with no network or page access. Saves stay in this browser unless you download or share them.</p>
+    <div class="player-grid">
+      <section class="glass stage-wrap" aria-label="Game">
+        <div class="stage" id="stage">
+          <canvas id="screen" width="160" height="120" aria-label="Game screen" tabindex="0"></canvas>
+          <div class="overlay" id="overlay"><button class="btn primary" id="start" type="button">Click to play</button></div>
+          <div class="drop-hint" id="drop-hint">Drop a cartridge or save PNG</div>
+        </div>
+        <div class="row hud">
+          <button class="btn" id="pause" type="button" disabled>Pause</button>
+          <button class="btn" id="reset" type="button" disabled>Restart</button>
+          <button class="btn" id="quicksave" type="button" disabled>Save</button>
+          <button class="btn" id="savepng" type="button" disabled>Save as PNG</button>
+          <button class="btn" id="savelink" type="button" disabled>Copy save link</button>
+          <a class="btn" id="sharex" href="#" target="_blank" rel="noopener" hidden>Share on X</a>
+          <label class="btn" for="file">Open PNG…</label>
+          <input id="file" type="file" accept="image/png" hidden />
+        </div>
+        <div class="dpad" aria-label="Touch controls">
+          <button type="button" data-bit="1" aria-label="Up">▲</button>
+          <button type="button" data-bit="4" aria-label="Left">◀</button>
+          <button type="button" data-bit="16" aria-label="Action">●</button>
+          <button type="button" data-bit="8" aria-label="Right">▶</button>
+          <button type="button" data-bit="2" aria-label="Down">▼</button>
+        </div>
+        <p id="status" class="small muted" role="status" aria-live="polite">Loading the cartridge…</p>
+        <p id="msg" class="notice" hidden></p>
+        <input id="linkbox" class="mono" readonly hidden aria-label="Save link" />
+      </section>
+      <aside class="side">
+        <section class="glass">
+          <h2>Cartridge</h2>
+          <dl class="meta">
+            <dt>Title</dt><dd id="m-title">–</dd>
+            <dt>By</dt><dd id="m-author">–</dd>
+            <dt>Version</dt><dd id="m-version">–</dd>
+            <dt>Cartridge id</dt><dd id="m-id" class="mono">–</dd>
+          </dl>
+          <p id="m-help" class="small muted"></p>
+          <p class="small muted">Keys: arrows or WASD to move, Enter or Space for action, P to pause.</p>
+        </section>
+        <section class="glass">
+          <h2>Your saves</h2>
+          <p id="saves-empty" class="small muted">No saves for this cartridge yet.</p>
+          <ul id="saves" class="saves"></ul>
+          <p id="sync-note" class="small muted">Saves are kept in this browser. Saving to your account comes with the OmniForge server.</p>
+        </section>
+        <section class="glass small">
+          <h2>Something wrong?</h2>
+          <p class="muted"><a id="report" href="../support/">Report a problem</a> and we'll get back to you. Want your own game as a cartridge? <a href="../convert/">Join the conversion waitlist</a>.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="../config.js"></script>
+  <script type="module" src="./player.js"></script>
+</body>
+</html>

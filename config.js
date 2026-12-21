@@ -6,5 +6,11 @@ window.OMNIFORGE_CONFIG = window.SPROUT_SPRZ_CONFIG = {
   environment: "static",
   apiBaseUrl: "",
   stagingApiBaseUrl: "",
-  localApiBaseUrl: ""
+  localApiBaseUrl: "",
+  // Player site (play/, convert/, support/). Google sign-in shows only once an OAuth web client id
+  // is set here. With no endpoints, the waitlist and ticket forms open an email to contactEmail.
+  googleClientId: "",
+  waitlistEndpoint: "",
+  ticketEndpoint: "",
+  contactEmail: "info@koba42.com"
 };
