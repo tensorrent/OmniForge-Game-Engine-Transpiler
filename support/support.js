@@ -1,4 +1,4 @@
-import { mountChrome, onAccount, send, makeRef, config } from "../app/site.js";
+import { mountChrome, onAccount, send, makeRef, config, showMailFallback } from "../app/site.js";
 mountChrome("support");
 const f = document.getElementById("ticket"), out = document.getElementById("out");
 document.getElementById("how").textContent = config.ticketEndpoint ? "" : "This opens your email app with the ticket filled in.";
@@ -15,6 +15,6 @@ f.addEventListener("submit", async (e) => {
   try {
     const r = await send("ticket", `[${ref}] ${v.topic}`, { Ticket: ref, Email: v.email, Topic: v.topic, Cartridge: v.cart || "-", Details: v.details, Browser: navigator.userAgent });
     if (r.sent) { show(`Ticket ${ref} is open. We'll reply to ${v.email}.`, "good"); f.reset(); }
-    else { location.href = r.mailto; show(`Your email app should open with ticket ${ref} filled in. Send that email to open the ticket.`, ""); }
+    else { location.href = r.mailto; showMailFallback(document.getElementById("fallback"), r); show(`Your email app should open with ticket ${ref} filled in. Send that email to open the ticket.`, ""); }
   } catch (err) { show(err.message, "bad"); }
 });

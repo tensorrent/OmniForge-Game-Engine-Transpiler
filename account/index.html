@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https:; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Your account · OmniForge</title>
+  <meta name="description" content="Your OmniForge profile and saved games." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../app/site.css" />
+</head>
+<body>
+  <main class="of-main">
+    <h1>Your account</h1>
+    <p class="lede" id="lede">Your profile and your saved games in one place.</p>
+    <div class="grid2">
+      <div class="stack">
+        <section class="glass" aria-labelledby="h-profile">
+          <h2 id="h-profile">Profile</h2>
+          <div id="profile"><div class="skeleton" style="height:120px"></div></div>
+        </section>
+        <section class="glass" aria-labelledby="h-danger" id="danger" hidden>
+          <h2 id="h-danger">Delete account</h2>
+          <p class="small muted">This removes your profile and every save stored in your account. Saves in this browser stay.</p>
+          <div class="row"><button class="btn danger" id="del1" type="button">Delete my account</button></div>
+          <div id="del-confirm" hidden>
+            <p class="small">Type DELETE to confirm. This can't be undone.</p>
+            <div class="row"><input id="del-word" class="mono" aria-label="Type DELETE to confirm" autocomplete="off" style="padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(2,6,23,.6);color:var(--text)" /><button class="btn danger" id="del2" type="button" disabled>Delete for good</button></div>
+          </div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="glass" aria-labelledby="h-acct-saves" id="acct-box" hidden>
+          <h2 id="h-acct-saves">Saved in your account</h2>
+          <div id="acct-saves"><div class="skeleton" style="height:60px"></div></div>
+        </section>
+        <section class="glass" aria-labelledby="h-local">
+          <h2 id="h-local">Saved in this browser</h2>
+          <div id="local-saves"><div class="skeleton" style="height:60px"></div></div>
+        </section>
+      </div>
+    </div>
+    <p id="msg" class="notice" role="status" aria-live="polite" hidden></p>
+  </main>
+  <script src="../config.js"></script>
+  <script type="module" src="./account.js"></script>
+</body>
+</html>

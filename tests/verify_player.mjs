@@ -83,8 +83,18 @@ ok("no imports; same seed and inputs give the same frame and state after 900 ste
   ok("PNG encoder writes a valid 8x8 image from 4x4 pixels at scale 2");
 }
 
-// 8. Every page's local script, style and link targets exist.
-for (const page of ["play/index.html", "convert/index.html", "support/index.html"]) {
+// 8. Hostile engines: one that asks for outside access, and one missing the player's exports.
+{
+  const withImport = Uint8Array.from([0,97,115,109,1,0,0,0, 1,4,1,96,0,0, 2,9,1,3,101,110,118,1,102,0,0]);
+  await assert.rejects(Engine.create(withImport), /outside access/);
+  const bare = Uint8Array.from([0,97,115,109,1,0,0,0]);
+  await assert.rejects(Engine.create(bare), /missing/);
+  await assert.rejects(Engine.create(Uint8Array.from([1, 2, 3])));
+  ok("an engine that asks for imports, one missing exports, and garbage bytes are all refused");
+}
+
+// 9. Every page's local script, style and link targets exist.
+for (const page of ["play/index.html", "convert/index.html", "support/index.html", "account/index.html"]) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
   for (const m of html.matchAll(/(?:src|href)="(\.{1,2}\/[^"#?]*)"/g)) {
     let ref = m[1]; const target = path.join(root, path.dirname(page), ref);
@@ -93,6 +103,6 @@ for (const page of ["play/index.html", "convert/index.html", "support/index.html
   }
   assert.ok(!/(?:src|href)="\/[^/]/.test(html), `${page} must use relative paths for GitHub Pages`);
 }
-ok("player, waitlist and support pages only point at files that exist, with relative paths");
+ok("player, waitlist, support and account pages only point at files that exist, with relative paths");
 
 console.log(`✅ VERIFY PLAYER PASSED (${n} checks).`);

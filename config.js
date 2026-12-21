@@ -12,5 +12,7 @@ window.OMNIFORGE_CONFIG = window.SPROUT_SPRZ_CONFIG = {
   googleClientId: "",
   waitlistEndpoint: "",
   ticketEndpoint: "",
+  // Base address of the account-saves API (for example https://omniforge.tensorrent.com/api). Empty: saves stay in the browser.
+  accountApi: "",
   contactEmail: "info@koba42.com"
 };

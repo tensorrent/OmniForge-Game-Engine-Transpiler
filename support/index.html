@@ -26,7 +26,8 @@
         <label>Cartridge (filled in when you come from the player) <input name="cart" maxlength="120" /></label>
         <label>What happened? <textarea name="details" required maxlength="4000" placeholder="What you did, what you expected, and what you saw. Your browser and device help too."></textarea></label>
         <div class="row"><button class="btn primary" type="submit">Send ticket</button><span class="small muted" id="how"></span></div>
-        <p id="out" class="notice" hidden></p>
+        <p id="out" class="notice" role="status" aria-live="polite" hidden></p>
+        <div id="fallback" class="glass" hidden></div>
       </form>
     </div>
     <p class="small muted">Please don't include passwords or payment details. See the <a href="../privacy.html">privacy notice</a>.</p>

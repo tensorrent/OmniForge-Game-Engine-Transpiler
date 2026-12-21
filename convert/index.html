@@ -28,7 +28,8 @@
         <label>Tell us about the game (optional) <textarea name="about" maxlength="2000" placeholder="Genre, size, and a link if it's public."></textarea></label>
         <div class="check"><input type="checkbox" id="consent" name="consent" required /><label for="consent">You can email me about the conversion waitlist. I can ask to be removed at any time.</label></div>
         <div class="row"><button class="btn primary" type="submit">Join the waitlist</button><span class="small muted" id="how"></span></div>
-        <p id="out" class="notice" hidden></p>
+        <p id="out" class="notice" role="status" aria-live="polite" hidden></p>
+        <div id="fallback" class="glass" hidden></div>
       </form>
     </div>
     <p class="small muted">We use what you enter only to manage the waitlist. See the <a href="../privacy.html">privacy notice</a>.</p>
