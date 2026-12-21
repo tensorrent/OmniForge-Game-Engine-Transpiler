@@ -55,7 +55,11 @@ function loadGsi() {
 
 export function mountChrome(current) {
   const base = document.documentElement.dataset.base || "../";
-  const top = el("header", { class: "of-top" },
+  // The page ships an empty <header class="of-top"> so the layout doesn't jump when this fills it.
+  let top = document.querySelector("header.of-top");
+  if (top && top.querySelector(".of-nav")) { renderAccount(); fillFooter(base); return; }
+  if (!top) { top = el("header", { class: "of-top" }); document.body.prepend(top); }
+  top.replaceChildren(
     el("a", { class: "of-brand", href: base, text: "" }, "OMNI", el("span", { text: "FORGE" })),
     el("nav", { class: "of-nav", "aria-label": "Site" }),
     el("div", { class: "of-account" }));
@@ -64,14 +68,17 @@ export function mountChrome(current) {
   for (const [key, label, href] of [["play", "Play", "play/"], ["convert", "Convert a game", "convert/"], ["account", "Account", "account/"], ["support", "Support", "support/"], ["home", "Transpiler", ""]]) {
     const a = el("a", { href: base + href, text: label }); if (key === current) a.setAttribute("aria-current", "page"); nav.append(a);
   }
-  document.body.prepend(top); document.body.prepend(skip);
+  document.body.prepend(skip);
   const main = document.querySelector("main"); if (main && !main.id) main.id = "main";
+  fillFooter(base);
+  renderAccount();
+}
+function fillFooter(base) {
   const foot = el("footer", { class: "of-foot" });
   foot.append("OmniForge is a TensorRent project; TensorRent is a research division of KOBA42. ",
     el("a", { href: base + "privacy.html", text: "Privacy" }), " · ", el("a", { href: base + "LICENSE.txt", text: "Licence" }), " · ",
     el("a", { href: "mailto:" + CFG.contactEmail, text: CFG.contactEmail }));
-  document.body.append(foot);
-  renderAccount();
+  const old = document.querySelector("footer.of-foot"); if (old) old.replaceWith(foot); else document.body.append(foot);
 }
 
 export function signOut() { try { window.google?.accounts?.id?.disableAutoSelect(); } catch {} setAccount(null); }
@@ -112,7 +119,7 @@ export async function send(kind, subject, fields) {
     return { sent: true, reply: await r.json().catch(() => ({})) };
   }
   const body = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
-  return { mailto: `mailto:${encodeURIComponent(CFG.contactEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, to: CFG.contactEmail, subject, text: body };
+  return { mailto: `mailto:${CFG.contactEmail.replace(/[^\w.+@-]/g, "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, to: CFG.contactEmail, subject, text: body };
 }
 
 // Static stage: after opening the visitor's email app, show the same details to copy, in case no

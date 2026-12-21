@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="./player.css" />
 </head>
 <body>
-  <main class="of-main">
+  <a class="of-skip" href="#main">Skip to content</a>
+  <header class="of-top"><a class="of-brand" href="../">OMNI<span>FORGE</span></a><nav class="of-nav" aria-label="Site"><a href="../play/" aria-current="page">Play</a><a href="../convert/">Convert a game</a><a href="../account/">Account</a><a href="../support/">Support</a><a href="../">Transpiler</a></nav><div class="of-account"></div></header>
+  <main class="of-main" id="main">
     <h1 id="cart-title">OmniForge Player</h1>
     <p class="lede">Open an OmniForge PNG cartridge and play it here. The game runs in your browser in a sandbox with no network or page access. Saves stay in this browser unless you download or share them.</p>
     <div class="player-grid">
@@ -74,6 +76,7 @@
       </aside>
     </div>
   </main>
+  <footer class="of-foot"></footer>
   <script src="../config.js"></script>
   <script type="module" src="./player.js"></script>
 </body>

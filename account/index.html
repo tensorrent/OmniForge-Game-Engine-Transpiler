@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="../app/site.css" />
 </head>
 <body>
-  <main class="of-main">
+  <a class="of-skip" href="#main">Skip to content</a>
+  <header class="of-top"><a class="of-brand" href="../">OMNI<span>FORGE</span></a><nav class="of-nav" aria-label="Site"><a href="../play/">Play</a><a href="../convert/">Convert a game</a><a href="../account/" aria-current="page">Account</a><a href="../support/">Support</a><a href="../">Transpiler</a></nav><div class="of-account"></div></header>
+  <main class="of-main" id="main">
     <h1>Your account</h1>
     <p class="lede" id="lede">Your profile and your saved games in one place.</p>
     <div class="grid2">
@@ -43,6 +45,7 @@
     </div>
     <p id="msg" class="notice" role="status" aria-live="polite" hidden></p>
   </main>
+  <footer class="of-foot"></footer>
   <script src="../config.js"></script>
   <script type="module" src="./account.js"></script>
 </body>

@@ -44,7 +44,7 @@ function draw(r) {
   latest = r; lastTick = r.tick;
   if (canvas.width !== r.w || canvas.height !== r.h) { canvas.width = r.w; canvas.height = r.h; $("stage").style.aspectRatio = `${r.w}/${r.h}`; }
   ctx.putImageData(new ImageData(new Uint8ClampedArray(r.frame.buffer, r.frame.byteOffset, r.frame.length), r.w, r.h), 0, 0);
-  tickText(`· tick ${r.tick}${running ? "" : " · paused"}`);
+  tickText(`· tick ${r.tick}`);
 }
 
 // ---------- main loop ----------
